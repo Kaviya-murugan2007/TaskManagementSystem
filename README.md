@@ -1,12 +1,13 @@
+
 # Task Management System
 
-A RESTful Task Management API built using Node.js, Express.js and MongoDB.
+A RESTful Task Management API developed using Node.js, Express.js, and MongoDB. This application allows users to create, manage, update, delete, search, filter, and sort tasks.
 
 ## Features
 
 - Create new tasks
 - View all tasks
-- View a single task
+- View a single task by ID
 - Update existing tasks
 - Delete tasks
 - Filter tasks by status
@@ -25,11 +26,12 @@ A RESTful Task Management API built using Node.js, Express.js and MongoDB.
 - Mongoose
 - JavaScript
 - Postman
+- Git and GitHub
 
 ## Project Structure
 
+```text
 TaskManagementSystem/
-│
 ├── config/
 │   └── db.js
 ├── controllers/
@@ -47,46 +49,65 @@ TaskManagementSystem/
 ├── package-lock.json
 ├── server.js
 └── README.md
+```
 
-## Installation
+## Installation and Setup
 
-1. Clone the repository.
+1. Clone the repository:
 
-2. Install dependencies:
+```bash
+git clone https://github.com/Kaviya-murugan2007/TaskManagementSystem.git
+```
 
-   npm install
+2. Navigate to the project folder:
 
-3. Configure the .env file:
+```bash
+cd TaskManagementSystem
+```
 
-   PORT=5000
-   MONGO_URI=mongodb://127.0.0.1:27017/taskmanagement
+3. Install dependencies:
 
-4. Start development server:
+```bash
+npm install
+```
 
-   npm run dev
+4. Create a `.env` file in the project root:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/taskmanagement
+```
+
+5. Start the development server:
+
+```bash
+npm run dev
+```
 
 ## API Base URL
 
+```text
 http://localhost:5000/api/tasks
+```
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Get all tasks |
-| POST | / | Create a task |
-| GET | /:id | Get task by ID |
-| PATCH | /:id | Update task |
-| DELETE | /:id | Delete task |
-| GET | /stats | Get task statistics |
+| GET | /api/tasks | Get all tasks |
+| POST | /api/tasks | Create a task |
+| GET | /api/tasks/:id | Get task by ID |
+| PATCH | /api/tasks/:id | Update a task |
+| DELETE | /api/tasks/:id | Delete a task |
+| GET | /api/tasks/stats | Get task statistics |
 
-## Filtering and Searching
+## Filtering, Searching and Sorting
 
-- Filter by status: ?status=Pending
-- Filter by priority: ?priority=High
-- Search by title: ?search=project
-- Sort oldest first: ?sort=oldest
-- Sort by due date: ?sort=dueDate
+- Filter by status: `?status=Pending`
+- Filter by priority: `?priority=High`
+- Search by title: `?search=project`
+- Sort oldest first: `?sort=oldest`
+- Sort by due date: `?sort=dueDate`
 
 ## Task Status
 
@@ -99,6 +120,27 @@ http://localhost:5000/api/tasks
 - Low
 - Medium
 - High
+
+## Error Handling
+
+The API handles:
+- Missing required fields
+- Invalid task IDs
+- Invalid input values
+- Database validation errors
+- Server errors
+
+## Testing
+
+API endpoints were tested using Postman, including CRUD operations, filtering, searching, sorting, and task statistics.
+
+## Deployment
+
+Live API URL: To be updated after deployment.
+
+## AI Usage
+
+AI tools were used for learning assistance, debugging, understanding API development, and improving project documentation.
 
 ## Developer
 
