@@ -1,6 +1,6 @@
 # Task Management System
 
-A RESTful Task Management API developed using Node.js, Express.js, and MongoDB. This application allows users to create, manage, update, delete, search, filter, and sort tasks.
+A RESTful Task Management API developed using Node.js, Express.js, and MongoDB. This application allows users to create, manage, update, delete, search, filter, sort, and paginate tasks.
 
 ## Features
 
@@ -13,6 +13,7 @@ A RESTful Task Management API developed using Node.js, Express.js, and MongoDB. 
 - Filter tasks by priority
 - Search tasks by title
 - Sort tasks
+- Paginate task results
 - View task statistics
 - Input validation
 - Error handling
@@ -86,11 +87,13 @@ npm run dev
 ## API Base URL
 
 **Local:**
+
 ```text
 http://localhost:5000/api/tasks
 ```
 
 **Live Deployment:**
+
 ```text
 https://taskmanagementsystem-1-ciou.onrender.com/api/tasks
 ```
@@ -114,6 +117,37 @@ https://taskmanagementsystem-1-ciou.onrender.com/api/tasks
 - Sort oldest first: `?sort=oldest`
 - Sort by due date: `?sort=dueDate`
 
+## Pagination
+
+The API supports pagination to retrieve tasks in smaller groups.
+
+**Query Parameters:**
+
+- `page` – Page number (default: 1)
+- `limit` – Number of tasks per page (default: 10, maximum: 100)
+
+**Example Request:**
+
+```http
+GET /api/tasks?page=1&limit=5
+```
+
+**Pagination Response Fields:**
+
+- `totalTasks` – Total number of matching tasks
+- `currentPage` – Current page number
+- `totalPages` – Total number of pages
+- `limit` – Number of tasks per page
+- `data` – Tasks returned on the current page
+
+Pagination can also be combined with filtering and searching.
+
+Example:
+
+```http
+GET /api/tasks?status=Pending&page=1&limit=5
+```
+
 ## Task Status
 
 - Pending
@@ -129,6 +163,7 @@ https://taskmanagementsystem-1-ciou.onrender.com/api/tasks
 ## Error Handling
 
 The API handles:
+
 - Missing required fields
 - Invalid task IDs
 - Invalid input values
@@ -137,7 +172,7 @@ The API handles:
 
 ## Testing
 
-API endpoints were tested using Postman, including CRUD operations, filtering, searching, sorting, and task statistics. Live API endpoints were also tested after deployment.
+API endpoints were tested using Postman, including CRUD operations, filtering, searching, sorting, pagination, and task statistics. Both local and live API endpoints were tested successfully.
 
 ## Deployment
 
