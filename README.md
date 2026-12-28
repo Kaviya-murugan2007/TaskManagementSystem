@@ -1,4 +1,3 @@
-
 # Task Management System
 
 A RESTful Task Management API developed using Node.js, Express.js, and MongoDB. This application allows users to create, manage, update, delete, search, filter, and sort tasks.
@@ -86,8 +85,14 @@ npm run dev
 
 ## API Base URL
 
+**Local:**
 ```text
 http://localhost:5000/api/tasks
+```
+
+**Live Deployment:**
+```text
+https://taskmanagementsystem-1-ciou.onrender.com/api/tasks
 ```
 
 ## API Endpoints
@@ -132,11 +137,15 @@ The API handles:
 
 ## Testing
 
-API endpoints were tested using Postman, including CRUD operations, filtering, searching, sorting, and task statistics.
+API endpoints were tested using Postman, including CRUD operations, filtering, searching, sorting, and task statistics. Live API endpoints were also tested after deployment.
 
 ## Deployment
 
-Live API URL: To be updated after deployment.
+**Platform:** Render
+
+**Database:** MongoDB Atlas
+
+**Live API URL:** https://taskmanagementsystem-1-ciou.onrender.com
 
 ## AI Usage
 
