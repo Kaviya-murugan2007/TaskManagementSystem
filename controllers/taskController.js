@@ -1,4 +1,5 @@
-﻿const Task = require("../models/taskModel");
+﻿
+const Task = require("../models/taskModel");
 
 // Create Task
 const createTask = async (req, res, next) => {
@@ -15,10 +16,18 @@ const createTask = async (req, res, next) => {
   }
 };
 
-// Get All Tasks with Filter, Search and Sort
+// Get All Tasks with Filter, Search, Sort and Pagination
 const getTasks = async (req, res, next) => {
   try {
     const { status, priority, search, sort } = req.query;
+
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(
+      100,
+      Math.max(1, parseInt(req.query.limit, 10) || 10)
+    );
+
+    const skip = (page - 1) * limit;
 
     const filter = {};
 
@@ -34,11 +43,21 @@ const getTasks = async (req, res, next) => {
     if (sort === "oldest") sortOption = { createdAt: 1 };
     if (sort === "dueDate") sortOption = { dueDate: 1 };
 
-    const tasks = await Task.find(filter).sort(sortOption);
+    const [tasks, totalTasks] = await Promise.all([
+      Task.find(filter)
+        .sort(sortOption)
+        .skip(skip)
+        .limit(limit),
+      Task.countDocuments(filter)
+    ]);
 
     res.status(200).json({
       success: true,
       count: tasks.length,
+      totalTasks,
+      currentPage: page,
+      totalPages: Math.ceil(totalTasks / limit),
+      limit,
       data: tasks
     });
   } catch (error) {
